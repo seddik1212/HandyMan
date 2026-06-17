@@ -38,11 +38,9 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
 public class asklocation extends FragmentActivity implements OnMapReadyCallback, GoogleMap.OnMyLocationClickListener,
-        GoogleMap.OnMyLocationButtonClickListener {
+    GoogleMap.OnMyLocationButtonClickListener {
 
     Location currentLocation;
-    RadioGroup addresscategory;
-    RadioButton home, work, others;
     EditText nickaddress;
     FusedLocationProviderClient fusedLocationProviderClient;
     private static final int REQUEST_CODE = 101;
@@ -54,11 +52,7 @@ public class asklocation extends FragmentActivity implements OnMapReadyCallback,
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_asklocation);
-        addresscategory = findViewById(R.id.nickname);
-        home = findViewById(R.id.checkhome);
-        work = findViewById(R.id.checkwork);
-        others = findViewById(R.id.checkother);
+        setContentView(R.layout.activity_asklocation_sp);
         nickaddress = findViewById(R.id.nickname_other);
         savebutton = findViewById(R.id.save_button);
         fusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
@@ -71,7 +65,7 @@ public class asklocation extends FragmentActivity implements OnMapReadyCallback,
 
     private void fetchLastLocation() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
-                != PackageManager.PERMISSION_GRANTED) {
+            != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, REQUEST_CODE);
             return;
         }
@@ -82,7 +76,7 @@ public class asklocation extends FragmentActivity implements OnMapReadyCallback,
                 if (location != null) {
                     currentLocation = location;
                     SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager()
-                            .findFragmentById(R.id.map);
+                        .findFragmentById(R.id.map);
                     mapFragment.getMapAsync(asklocation.this);
                 }
             }
@@ -102,6 +96,7 @@ public class asklocation extends FragmentActivity implements OnMapReadyCallback,
         mMap.setOnMyLocationClickListener(this);
         markerCenter = mMap.addMarker(markerOptions.icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_ORANGE)));
         position = markerCenter.getPosition();
+
         mMap.setOnCameraMoveListener(new GoogleMap.OnCameraMoveListener() {
             public void onCameraMove() {
                 markerCenter.setPosition(mMap.getCameraPosition().target);
@@ -118,26 +113,38 @@ public class asklocation extends FragmentActivity implements OnMapReadyCallback,
                 String emailid = bundle.getString("emailid");
                 String phonenum = bundle.getString("phonenum");
                 String city = bundle.getString("city");
+                String category = bundle.getString("category");
+                String downloadUrlID = bundle.getString("downloadUrlID");
+                String downloadUrlPP = bundle.getString("downloadUrlPP");
+                String qualifications = bundle.getString("qualifications");
+                Float experience = bundle.getFloat("yearsOfExperience");
 
 
-                Customers customer = new Customers(firstname, lastname, emailid, phonenum, city);
-                customer.setLatitude(position.latitude);
-                customer.setLongitude(position.longitude);
+                ServiceProviders sp = new ServiceProviders(firstname, lastname, emailid, phonenum, city, category);
+                sp.setIdProofUrl(downloadUrlID);
+                sp.setProfilePicUrl(downloadUrlPP);
+                sp.setQualifications(qualifications);
+                sp.setYearsOfExperience(experience);
+                sp.setLatitude(position.latitude);
+                sp.setLongitude(position.longitude);
                 FirebaseUser firebaseUser = FirebaseAuth.getInstance().getCurrentUser();
                 String userid = firebaseUser.getUid();
-                customer.setId(userid);
-                FirebaseDatabase.getInstance().getReference("Customers")
-                        .child(FirebaseAuth.getInstance().getCurrentUser().getUid())
-                        .setValue(customer).addOnCompleteListener(new OnCompleteListener<Void>() {
-                    @Override
-                    public void onComplete(@NonNull Task<Void> task) {
-                        if(task.isSuccessful()) {
-                            Toast.makeText(asklocation.this, "Registered Successfully", Toast.LENGTH_LONG).show();
+                sp.setId(userid);
+                sp.setPending(false);
+
+                FirebaseDatabase.getInstance().getReference("ServiceProviders")
+                    .child(FirebaseAuth.getInstance().getCurrentUser().getUid())
+                    .setValue(sp).addOnCompleteListener(new OnCompleteListener<Void>() {
+                        @Override
+                        public void onComplete(@NonNull Task<Void> task) {
+                            if (task.isSuccessful()) {
+                                Toast.makeText(asklocation.this, "Registered Successfully", Toast.LENGTH_LONG).show();
+                                Intent intent = new Intent(asklocation.this, Pending.class);
+                                startActivity(intent);
+                            }
                         }
-                        Intent intent = new Intent(asklocation.this, Main2Activity.class);
-                        startActivity(intent);
-                    }
-                });
+                    });
+
             }
         });
 
@@ -145,34 +152,14 @@ public class asklocation extends FragmentActivity implements OnMapReadyCallback,
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        switch (requestCode) {
-            case REQUEST_CODE:
-                if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                    fetchLastLocation();
-                }
-                break;
+        if (requestCode == REQUEST_CODE) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                fetchLastLocation();
+            }
         }
     }
 
-    public void onRadioButtonClicked(View view) {
-        // Is the button now checked?
-        boolean checked = ((RadioButton) view).isChecked();
 
-        switch (view.getId()) {
-            case R.id.checkhome:
-                if (checked)
-                    nickaddress.setVisibility(View.INVISIBLE);
-                break;
-            case R.id.checkwork:
-                if (checked)
-                    nickaddress.setVisibility(View.INVISIBLE);
-                break;
-            case R.id.checkother:
-                if (checked)
-                    nickaddress.setVisibility(View.VISIBLE);
-                break;
-        }
-    }
 
     @Override
     public void onMyLocationClick(@NonNull Location location) {

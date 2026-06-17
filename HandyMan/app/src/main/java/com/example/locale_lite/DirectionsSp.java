@@ -6,7 +6,6 @@ import android.content.pm.PackageManager;
 import android.location.Location;
 import android.net.Uri;
 import android.os.Bundle;
-//import android.support.annotation.Nullable;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
@@ -45,7 +44,7 @@ import com.google.firebase.database.ValueEventListener;
 
 
 public class DirectionsSp extends FragmentActivity implements OnMapReadyCallback, GoogleMap.OnMyLocationClickListener,
-        GoogleMap.OnMyLocationButtonClickListener {
+    GoogleMap.OnMyLocationButtonClickListener {
     private GoogleMap mMap;
     Button getDirection;
     private static final int REQUEST_CODE = 101;
@@ -74,13 +73,13 @@ public class DirectionsSp extends FragmentActivity implements OnMapReadyCallback
     }
     private void fetchLastLocation() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
-                != PackageManager.PERMISSION_GRANTED) {
+            != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, REQUEST_CODE);
             return;
         }
 
         SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager()
-                .findFragmentById(R.id.map);
+            .findFragmentById(R.id.map);
         mapFragment.getMapAsync(DirectionsSp.this);
     }
 
@@ -101,35 +100,29 @@ public class DirectionsSp extends FragmentActivity implements OnMapReadyCallback
         Log.d("mylog", "Added Markers");
         MarkerOptions markerOptions = new MarkerOptions();
         markerOptions.position(cusLocation)
-                .title("You need to reach here");
+            .title("You need to reach here");
         googleMap.addMarker(markerOptions).showInfoWindow();
 
         mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(cusLocation, 16));
 
         MarkerOptions markerOptions1 = new MarkerOptions();
         markerOptions1.position(spLocation)
-                .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_ORANGE));
+            .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_ORANGE));
         googleMap.addMarker(markerOptions1);
-
-
-
-
-
 
         googleMap.addMarker(markerOptions);
         mMap.getUiSettings().setZoomControlsEnabled(true);
         mMap.setMyLocationEnabled(true);
     }
+
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        switch (requestCode) {
-            case REQUEST_CODE:
-                if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                    fetchLastLocation();
-                }
-                break;
-        }}
-
+        if (requestCode == REQUEST_CODE) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                fetchLastLocation();
+            }
+        }
+    }
 
     @Override
     public boolean onMyLocationButtonClick() {

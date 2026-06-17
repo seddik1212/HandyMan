@@ -116,14 +116,14 @@ public class CreateAccount<findView> extends AppCompatActivity implements Adapte
                 else if (gender.getCheckedRadioButtonId() == -1)
                 {
                     Toast toast = Toast.makeText(getApplicationContext(),
-                            "Please Select Gender!",
-                            Toast.LENGTH_LONG);
+                        "Please Select Gender!",
+                        Toast.LENGTH_LONG);
                     toast.show();
                 }
                 else if(cityList.getSelectedItem().toString().matches("Select City"))
                 { Toast toast = Toast.makeText(getApplicationContext(),
-                        "Select City!",
-                        Toast.LENGTH_LONG);
+                    "Select City!",
+                    Toast.LENGTH_LONG);
                     toast.show();
                 }
                 else if(password.getText().toString().length()<8)
@@ -132,8 +132,8 @@ public class CreateAccount<findView> extends AppCompatActivity implements Adapte
                     password.setError("Passwords do not match. Try again!");
                 else if(categories.getSelectedItem().toString().matches("Select Category"))
                 { Toast toast = Toast.makeText(getApplicationContext(),
-                        "Select Category!",
-                        Toast.LENGTH_LONG);
+                    "Select Category!",
+                    Toast.LENGTH_LONG);
                     toast.show();
                 }
                 else    {
@@ -150,49 +150,49 @@ public class CreateAccount<findView> extends AppCompatActivity implements Adapte
 
 
                     mAuth.createUserWithEmailAndPassword(emailid,pword)
-                            .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
-                                @Override
-                                public void onComplete(@NonNull final Task<AuthResult> task) {
-                                    progressBar.setVisibility(View.GONE);
-                                    final String phone = phoneNum.getText().toString();
-                                    FirebaseDatabase.getInstance().getReference().child("ServiceProviders")
-                                            .addValueEventListener(new ValueEventListener() {
-                                                @Override
-                                                public void onDataChange(DataSnapshot dataSnapshot) {
-                                                    for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
-                                                        ServiceProviders s = snapshot.getValue(ServiceProviders.class);
-                                                        serviceprovidersArrayList.add(s);
-                                                        if(s.getPhonenum().toString().equals(phone)) {
-                                                            p=1;
-                                                            break;
-                                                        }
-                                                        else
-                                                            p=0;
-                                                    }
-                                                    if(p==1)
-                                                    {
-                                                        Toast.makeText(CreateAccount.this, "This Phone Number is already registered", Toast.LENGTH_SHORT).show();
-                                                    }
-                                                    else if (p==0 && task.isSuccessful()) {
-                                                        String phoneNumber = "+91" + phonenum;
-                                                        Intent intent = new Intent(CreateAccount.this, ProfileServiceProvider.class);
-                                                        intent.putExtra("phonenumber",phoneNumber);
-                                                        intent.putExtras(bundle);
-                                                        startActivity(intent);
-                                                    }
-                                                    else{
-                                                        Toast.makeText(CreateAccount.this, "This Email Id is already registered",Toast.LENGTH_LONG).show();
-                                                    }
+                        .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
+                            @Override
+                            public void onComplete(@NonNull final Task<AuthResult> task) {
+                                progressBar.setVisibility(View.GONE);
+                                final String phone = phoneNum.getText().toString();
+                                FirebaseDatabase.getInstance().getReference().child("ServiceProviders")
+                                    .addValueEventListener(new ValueEventListener() {
+                                        @Override
+                                        public void onDataChange(DataSnapshot dataSnapshot) {
+                                            for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+                                                ServiceProviders s = snapshot.getValue(ServiceProviders.class);
+                                                serviceprovidersArrayList.add(s);
+                                                if(s.getPhonenum().toString().equals(phone)) {
+                                                    p=1;
+                                                    break;
                                                 }
-                                                @Override
-                                                public void onCancelled(DatabaseError databaseError) {
-                                                }
-                                            });
+                                                else
+                                                    p=0;
+                                            }
+                                            if(p==1)
+                                            {
+                                                Toast.makeText(CreateAccount.this, "This Phone Number is already registered", Toast.LENGTH_SHORT).show();
+                                            }
+                                            else if (p==0 && task.isSuccessful()) {
+                                                String phoneNumber = "+212" + phonenum;
+                                                Intent intent = new Intent(CreateAccount.this, ProfileServiceProvider.class);
+                                                intent.putExtra("phonenumber",phoneNumber);
+                                                intent.putExtras(bundle);
+                                                startActivity(intent);
+                                            }
+                                            else{
+                                                Toast.makeText(CreateAccount.this, "This Email Id is already registered",Toast.LENGTH_LONG).show();
+                                            }
+                                        }
+                                        @Override
+                                        public void onCancelled(DatabaseError databaseError) {
+                                        }
+                                    });
 
 
 
-                                }
-                            });
+                            }
+                        });
                 }}
 
         });
@@ -224,14 +224,14 @@ public class CreateAccount<findView> extends AppCompatActivity implements Adapte
                 else if (gender.getCheckedRadioButtonId() == -1)
                 {
                     Toast toast = Toast.makeText(getApplicationContext(),
-                            "Please Select Gender!",
-                            Toast.LENGTH_LONG);
+                        "Please Select Gender!",
+                        Toast.LENGTH_LONG);
                     toast.show();
                 }
                 else if(cityList.getSelectedItem().toString().matches("Select City"))
                 { Toast toast = Toast.makeText(getApplicationContext(),
-                        "Select City!",
-                        Toast.LENGTH_LONG);
+                    "Select City!",
+                    Toast.LENGTH_LONG);
                     toast.show();
                 }
                 else if(password.getText().toString().length()<8)
@@ -253,63 +253,63 @@ public class CreateAccount<findView> extends AppCompatActivity implements Adapte
 
 
                     mAuth.createUserWithEmailAndPassword(emailid,pword)
-                            .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
-                                @Override
-                                public void onComplete(@NonNull final Task<AuthResult> task) {
-                                    progressBar.setVisibility(View.GONE);
-                                    final String phone = phoneNum.getText().toString();
-                                    FirebaseDatabase.getInstance().getReference().child("Customers")
-                                            .addValueEventListener(new ValueEventListener() {
-                                                @Override
-                                                public void onDataChange(DataSnapshot dataSnapshot) {
-                                                    for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
-                                                        Customers c = snapshot.getValue(Customers.class);
-                                                        customersArrayList.add(c);
-                                                        if(c.getPhonenum().toString().equals(phone)) {
-                                                            p=1;
-                                                        }
-                                                        else
-                                                            p=0;
-                                                    }
-                                                    if(p==1)
-                                                    {
-                                                        Toast.makeText(CreateAccount.this, "This Phone Number is already registered", Toast.LENGTH_SHORT).show();
-                                                    }
-                                                    else if (p==0 && task.isSuccessful()) {
-                                                        String phoneNumber = "+91" + phonenum;
-                                                        Intent intent = new Intent(CreateAccount.this, Signup_OTP.class);
-                                                        intent.putExtra("phonenumber", phoneNumber);
-                                                        intent.putExtras(bundle);
-                                                        startActivity(intent);
-                                                    }
-                                                    else{
-                                                        Toast.makeText(CreateAccount.this, "This Email Id is already registered",Toast.LENGTH_LONG).show();
-                                                    }
+                        .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
+                            @Override
+                            public void onComplete(@NonNull final Task<AuthResult> task) {
+                                progressBar.setVisibility(View.GONE);
+                                final String phone = phoneNum.getText().toString();
+                                FirebaseDatabase.getInstance().getReference().child("Customers")
+                                    .addValueEventListener(new ValueEventListener() {
+                                        @Override
+                                        public void onDataChange(DataSnapshot dataSnapshot) {
+                                            for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+                                                Customers c = snapshot.getValue(Customers.class);
+                                                customersArrayList.add(c);
+                                                if(c.getPhonenum().toString().equals(phone)) {
+                                                    p=1;
                                                 }
-                                                @Override
-                                                public void onCancelled(DatabaseError databaseError) {
-                                                    Log.e("error",databaseError.getDetails());
-                                                }
-                                            });
+                                                else
+                                                    p=0;
+                                            }
+                                            if(p==1)
+                                            {
+                                                Toast.makeText(CreateAccount.this, "This Phone Number is already registered", Toast.LENGTH_SHORT).show();
+                                            }
+                                            else if (p==0 && task.isSuccessful()) {
+                                                String phoneNumber = "+212" + phonenum;
+                                                Intent intent = new Intent(CreateAccount.this, Signup_OTP.class);
+                                                intent.putExtra("phonenumber", phoneNumber);
+                                                intent.putExtras(bundle);
+                                                startActivity(intent);
+                                            }
+                                            else{
+                                                Toast.makeText(CreateAccount.this, "This Email Id is already registered",Toast.LENGTH_LONG).show();
+                                            }
+                                        }
+                                        @Override
+                                        public void onCancelled(DatabaseError databaseError) {
+                                            Log.e("error",databaseError.getDetails());
+                                        }
+                                    });
 
 
 
-                                }
-                            });
+                            }
+                        });
                 }}
 
         });
         int x = customersArrayList.size();
         Spinner cityspinner = (Spinner) findViewById(R.id.citylist);
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this,
-                R.array.Cities, android.R.layout.simple_spinner_item);
+            R.array.Cities, android.R.layout.simple_spinner_item);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         cityspinner.setAdapter(adapter);
         cityspinner.setOnItemSelectedListener(this);
 
         Spinner categoryspinner = (Spinner) findViewById(R.id.categories);
         ArrayAdapter<CharSequence> adapt = ArrayAdapter.createFromResource(this,
-                R.array.Categories, android.R.layout.simple_spinner_item);
+            R.array.Categories, android.R.layout.simple_spinner_item);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         categories.setAdapter(adapt);
         categories.setOnItemSelectedListener(this);
@@ -329,19 +329,17 @@ public class CreateAccount<findView> extends AppCompatActivity implements Adapte
         boolean checked = ((RadioButton) view).isChecked();
 
         // Check which radio button was clicked
-        switch(view.getId()) {
-            case R.id.checkCustomer:
-                if (checked)
-                    next.setVisibility(View.INVISIBLE);
-                submit.setVisibility(View.VISIBLE);
-                categories.setVisibility(View.INVISIBLE);
-                break;
-            case R.id.checkServiceProvider:
-                if (checked)
-                    next.setVisibility(View.VISIBLE);
-                submit.setVisibility(View.INVISIBLE);
-                categories.setVisibility(View.VISIBLE);
-                break;
+        int id = view.getId();
+        if (id == R.id.checkCustomer) {
+            if (checked)
+                next.setVisibility(View.INVISIBLE);
+            submit.setVisibility(View.VISIBLE);
+            categories.setVisibility(View.INVISIBLE);
+        } else if (id == R.id.checkServiceProvider) {
+            if (checked)
+                next.setVisibility(View.VISIBLE);
+            submit.setVisibility(View.INVISIBLE);
+            categories.setVisibility(View.VISIBLE);
         }
     }
     @Override

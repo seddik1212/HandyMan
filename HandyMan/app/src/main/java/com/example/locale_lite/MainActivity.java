@@ -39,7 +39,7 @@ public class MainActivity extends AppCompatActivity{
     String userid;
     LinearLayout mainact1,mainact2;
 
-Handler handler;
+    Handler handler;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -50,8 +50,6 @@ Handler handler;
         viewPager.setAdapter(adapter);
         mainact1=findViewById(R.id.mainact1);
         mainact2=findViewById(R.id.mainact2);
-
-
 
         firebaseUser = FirebaseAuth.getInstance().getCurrentUser();
 
@@ -77,43 +75,41 @@ Handler handler;
                         finish();
                     }
                     else
-                        {
-                            DatabaseReference database1 = FirebaseDatabase.getInstance().getReference("ServiceProviders");
-                            database1.addValueEventListener(new ValueEventListener() {
-                                @Override
-                                public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                                    int cont =0;
-                                    for(DataSnapshot dataSnapshot1 : dataSnapshot.getChildren()){
-                                        ServiceProviders sp = dataSnapshot1.getValue(ServiceProviders.class);
-                                        if(sp.getId().equals(userid) && sp.getPending().equals(true)){
-                                            cont=1;
-                                            break;
-                                        }
-                                    }
-                                    if(cont==1)
-                                    {
-                                        Toast.makeText(MainActivity.this,"Logged in",Toast.LENGTH_SHORT).show();
-                                        Intent intent = new Intent(MainActivity.this, sp_homepage.class);
-                                        startActivity(intent);
-                                        finish();
-                                    }
-                                    else{
-                                        Toast.makeText(MainActivity.this,"Not verified yet",Toast.LENGTH_SHORT).show();
-                                        Intent intent = new Intent(MainActivity.this, Pending.class);
-                                        startActivity(intent);
-                                        finish();
-
+                    {
+                        DatabaseReference database1 = FirebaseDatabase.getInstance().getReference("ServiceProviders");
+                        database1.addValueEventListener(new ValueEventListener() {
+                            @Override
+                            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                                int cont =0;
+                                for(DataSnapshot dataSnapshot1 : dataSnapshot.getChildren()){
+                                    ServiceProviders sp = dataSnapshot1.getValue(ServiceProviders.class);
+                                    if(sp.getId().equals(userid)){
+                                        cont=1;
+                                        break;
                                     }
                                 }
-
-                                @Override
-                                public void onCancelled(@NonNull DatabaseError databaseError) {
-
+                                if(cont==1)
+                                {
+                                    Toast.makeText(MainActivity.this,"Logged in",Toast.LENGTH_SHORT).show();
+                                    Intent intent = new Intent(MainActivity.this, sp_homepage.class);
+                                    startActivity(intent);
+                                    finish();
                                 }
-                            });
+                                else{
+                                    Intent intent = new Intent(MainActivity.this, Main2Activity.class);
+                                    startActivity(intent);
+                                    finish();
+                                }
+                            }
+
+                            @Override
+                            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+                            }
+                        });
 
 
-                        }
+                    }
 
 
                 }

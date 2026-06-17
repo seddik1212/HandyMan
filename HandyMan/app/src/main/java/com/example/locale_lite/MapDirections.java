@@ -25,7 +25,7 @@ import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.MarkerOptions;
 
 public class MapDirections extends FragmentActivity implements OnMapReadyCallback, GoogleMap.OnMyLocationClickListener,
-        GoogleMap.OnMyLocationButtonClickListener {
+    GoogleMap.OnMyLocationButtonClickListener {
     private GoogleMap mMap;
     Button getDirection;
     private static final int REQUEST_CODE = 101;
@@ -34,7 +34,7 @@ public class MapDirections extends FragmentActivity implements OnMapReadyCallbac
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_map_directions);
-           getDirection = findViewById(R.id.btnGetDirection);
+        getDirection = findViewById(R.id.btnGetDirection);
         Bundle b = getIntent().getExtras();
         final double spLat = b.getDouble("spLat");
         final double spLng = b.getDouble("spLng");
@@ -52,13 +52,13 @@ public class MapDirections extends FragmentActivity implements OnMapReadyCallbac
     }
     private void fetchLastLocation() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
-                != PackageManager.PERMISSION_GRANTED) {
+            != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, REQUEST_CODE);
             return;
         }
 
         SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager()
-                .findFragmentById(R.id.map);
+            .findFragmentById(R.id.map);
         mapFragment.getMapAsync(MapDirections.this);
     }
 
@@ -78,28 +78,27 @@ public class MapDirections extends FragmentActivity implements OnMapReadyCallbac
         Log.d("mylog", "Added Markers");
         MarkerOptions markerOptions1 = new MarkerOptions();
         markerOptions1.position(spLocation)
-                .title("Service Provier will reach here");
+            .title("Service Provier will reach here");
         googleMap.addMarker(markerOptions1).showInfoWindow();
 
         mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(spLocation, 16));
 
         MarkerOptions markerOptions = new MarkerOptions();
         markerOptions.position(cusLocation)
-                .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_ORANGE));
+            .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_ORANGE));
         googleMap.addMarker(markerOptions);
         mMap.getUiSettings().setZoomControlsEnabled(true);
         mMap.setMyLocationEnabled(true);
     }
+
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        switch (requestCode) {
-            case REQUEST_CODE:
-                if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                    fetchLastLocation();
-                }
-                break;
-        }}
-
+        if (requestCode == REQUEST_CODE) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                fetchLastLocation();
+            }
+        }
+    }
 
     @Override
     public boolean onMyLocationButtonClick() {

@@ -41,7 +41,7 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 public class ChangeLocationSP extends FragmentActivity implements OnMapReadyCallback, GoogleMap.OnMyLocationClickListener,
-        GoogleMap.OnMyLocationButtonClickListener {
+    GoogleMap.OnMyLocationButtonClickListener {
 
     Location currentLocation;
     RadioGroup addresscategory;
@@ -67,15 +67,11 @@ public class ChangeLocationSP extends FragmentActivity implements OnMapReadyCall
         savebutton = findViewById(R.id.save_button);
         fusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
         fetchLastLocation();
-
-
     }
-
-
 
     private void fetchLastLocation() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION)
-                != PackageManager.PERMISSION_GRANTED) {
+            != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, REQUEST_CODE);
             return;
         }
@@ -86,7 +82,7 @@ public class ChangeLocationSP extends FragmentActivity implements OnMapReadyCall
                 if (location != null) {
                     currentLocation = location;
                     SupportMapFragment mapFragment = (SupportMapFragment) getSupportFragmentManager()
-                            .findFragmentById(R.id.map);
+                        .findFragmentById(R.id.map);
                     mapFragment.getMapAsync(ChangeLocationSP.this);
                 }
             }
@@ -139,32 +135,26 @@ public class ChangeLocationSP extends FragmentActivity implements OnMapReadyCall
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        switch (requestCode) {
-            case REQUEST_CODE:
-                if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                    fetchLastLocation();
-                }
-                break;
+        if (requestCode == REQUEST_CODE) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                fetchLastLocation();
+            }
         }
     }
 
     public void onRadioButtonClicked(View view) {
-        // Is the button now checked?
         boolean checked = ((RadioButton) view).isChecked();
 
-        switch (view.getId()) {
-            case R.id.checkhome:
-                if (checked)
-                    nickaddress.setVisibility(View.INVISIBLE);
-                break;
-            case R.id.checkwork:
-                if (checked)
-                    nickaddress.setVisibility(View.INVISIBLE);
-                break;
-            case R.id.checkother:
-                if (checked)
-                    nickaddress.setVisibility(View.VISIBLE);
-                break;
+        int id = view.getId();
+        if (id == R.id.checkhome) {
+            if (checked)
+                nickaddress.setVisibility(View.INVISIBLE);
+        } else if (id == R.id.checkwork) {
+            if (checked)
+                nickaddress.setVisibility(View.INVISIBLE);
+        } else if (id == R.id.checkother) {
+            if (checked)
+                nickaddress.setVisibility(View.VISIBLE);
         }
     }
 
